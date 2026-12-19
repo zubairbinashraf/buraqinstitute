@@ -1,0 +1,448 @@
+/* =====================================================================
+   Buraq Institute: Portal skin (Student, Teacher, Admin Panel, Admin Center)
+   Professional colour system, unified headings, mobile layout, processing spinner.
+   Loaded last, so it is the final word for everything inside .portal-app / #ac.
+   ===================================================================== */
+
+/* ---------- 1. Colour tokens (light) ---------- */
+:root {
+  --pp-ink: #1c120b;
+  --pp-bg: #f4efe5;
+  --pp-surface: #fffdf9;
+  --pp-surface-2: #faf4e8;
+  --pp-text: #26190f;
+  --pp-muted: #74655a;
+  --pp-line: #e6dac7;
+  --pp-gold: #b58528;
+  --pp-gold-2: #e4bd66;
+  --pp-gold-soft: rgba(181, 133, 40, .13);
+  --pp-green: #1b6a50;
+  --pp-green-soft: #e2f1ea;
+  --pp-amber: #7a5200;
+  --pp-amber-soft: #fbefd0;
+  --pp-red: #a8322a;
+  --pp-red-soft: #fbe3e0;
+  --pp-blue: #2c5d89;
+  --pp-grad-top: linear-gradient(135deg, #1b110a 0%, #3a2516 58%, #5b3b1e 100%);
+  --pp-grad-gold: linear-gradient(135deg, #b58528 0%, #e4bd66 100%);
+  --pp-shadow-sm: 0 1px 2px rgba(38, 25, 15, .06), 0 8px 20px -12px rgba(38, 25, 15, .20);
+  --pp-shadow-md: 0 2px 4px rgba(38, 25, 15, .08), 0 18px 38px -18px rgba(38, 25, 15, .34);
+  --pp-top: 58px;
+}
+body.dark {
+  --pp-bg: #0f0a07;
+  --pp-surface: #1a130e;
+  --pp-surface-2: #231a13;
+  --pp-text: #f3e9da;
+  --pp-muted: #b4a595;
+  --pp-line: #35271b;
+  --pp-gold: #d9ad4f;
+  --pp-gold-2: #ecc97a;
+  --pp-gold-soft: rgba(228, 189, 102, .14);
+  --pp-green: #5fc4a1;
+  --pp-green-soft: rgba(95, 196, 161, .15);
+  --pp-amber: #f0c66a;
+  --pp-amber-soft: rgba(240, 198, 106, .15);
+  --pp-red: #f08a80;
+  --pp-red-soft: rgba(240, 138, 128, .15);
+  --pp-blue: #86b6e0;
+  --pp-grad-top: linear-gradient(135deg, #0c0704 0%, #24160d 58%, #3a2512 100%);
+  --pp-shadow-sm: 0 1px 2px rgba(0, 0, 0, .5), 0 8px 20px -12px rgba(0, 0, 0, .7);
+  --pp-shadow-md: 0 2px 4px rgba(0, 0, 0, .55), 0 18px 38px -18px rgba(0, 0, 0, .85);
+}
+
+/* ---------- 2. Page canvas ---------- */
+.portal-app {
+  background:
+    radial-gradient(900px 420px at 92% -8%, rgba(228, 189, 102, .16), transparent 62%),
+    radial-gradient(700px 360px at -6% 12%, rgba(27, 106, 80, .07), transparent 60%),
+    var(--pp-bg);
+  color: var(--pp-text);
+  font-feature-settings: "tnum" 1, "cv11" 1;
+}
+.portal-app .bg-light { background: transparent; }
+.portal-app.section, .portal-app { padding-top: 0 !important; }
+
+/* ---------- 3. Top bar ---------- */
+.portal-app .portal-topbar {
+  position: sticky; top: 0; z-index: 30; min-height: var(--pp-top);
+  background: var(--pp-grad-top); color: #fff;
+  border-bottom: 1px solid rgba(228, 189, 102, .35);
+  box-shadow: 0 6px 22px -10px rgba(0, 0, 0, .55);
+}
+.portal-app .portal-topbar strong { color: var(--pp-gold-2); font-weight: 700; letter-spacing: .01em; }
+.portal-app .portal-topbar strong i { color: var(--pp-gold-2); }
+.portal-app .portal-topbar .btn-outline { color: #fff; border: 1px solid rgba(255, 255, 255, .38); background: rgba(255, 255, 255, .06); }
+.portal-app .portal-topbar .btn-outline:hover { background: rgba(255, 255, 255, .16); color: #fff; }
+.portal-app .portal-topbar .btn-gold { background: var(--pp-grad-gold); color: #24160b; border: 0; }
+
+/* ---------- 4. Page headings (first heading of every portal) ---------- */
+.portal-app > .container { padding-top: 22px; }
+.portal-app .section-header {
+  position: relative; overflow: hidden; isolation: isolate;
+  max-width: none; margin: 0 0 22px; padding: 24px 26px; text-align: left;
+  background: var(--pp-grad-top); color: #fff;
+  border: 1px solid rgba(228, 189, 102, .28); border-radius: 20px; box-shadow: var(--pp-shadow-md);
+}
+.portal-app .section-header { opacity: 1 !important; transform: none !important; }
+.portal-app .section-header::before {
+  content: ""; position: absolute; z-index: -1; right: -60px; top: -80px; width: 260px; height: 260px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(228, 189, 102, .34), transparent 68%);
+}
+.portal-app .section-header .sub-heading {
+  display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: .68rem; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--pp-gold-2);
+  background: rgba(228, 189, 102, .14); border: 1px solid rgba(228, 189, 102, .3);
+}
+.portal-app .section-header h2 { margin: 10px 0 6px; color: #fff; font-size: clamp(1.45rem, 4.6vw, 2rem); line-height: 1.25; }
+.portal-app .section-header p { margin: 0; max-width: 62ch; color: rgba(255, 255, 255, .78); font-size: .95rem; }
+
+.portal-app .view-head { margin-bottom: 18px; }
+.portal-app .view-head h3 {
+  display: flex; align-items: center; gap: 10px; margin: 0 0 4px; color: var(--pp-text);
+  font-size: clamp(1.15rem, 3.6vw, 1.45rem); line-height: 1.3;
+}
+.portal-app .view-head h3::before { content: ""; width: 4px; height: 1.1em; border-radius: 4px; background: var(--pp-grad-gold); flex: 0 0 auto; }
+.portal-app .view-head p { margin: 0; color: var(--pp-muted); font-size: .92rem; }
+.portal-app .dash-panel h3 { color: var(--pp-text); display: flex; align-items: center; gap: 9px; font-size: 1.05rem; }
+.portal-app .dash-panel h3 i { color: var(--pp-gold); }
+
+/* ---------- 5. Sidebar / tabs ---------- */
+.portal-app .portal-side {
+  background: linear-gradient(180deg, #1d120b 0%, #33200f 100%); color: #f3eadb;
+  border: 1px solid rgba(228, 189, 102, .22); border-radius: 18px; padding: 14px; box-shadow: var(--pp-shadow-md);
+}
+.portal-app .portal-user { border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.portal-app .portal-user strong { color: #fff; }
+.portal-app .portal-user small { color: #cdbda5; }
+.portal-app .ptab { color: #eadfcb; border-radius: 12px; padding: 11px 13px; transition: background .2s, color .2s, transform .2s; }
+.portal-app .ptab i { color: var(--pp-gold-2); }
+.portal-app .ptab:hover { background: rgba(255, 255, 255, .09); }
+.portal-app .ptab.active { background: var(--pp-grad-gold); color: #24160b; box-shadow: 0 8px 18px -8px rgba(181, 133, 40, .8); }
+.portal-app .ptab.active i { color: #24160b; }
+.portal-app .nav-badge { background: var(--pp-red); color: #fff; }
+
+.portal-app .admin-tabs {
+  display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 12px; margin-bottom: 8px; scrollbar-width: none;
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+}
+.portal-app .admin-tabs::-webkit-scrollbar { display: none; }
+.portal-app .admin-tabs button {
+  flex: 0 0 auto; border: 1px solid var(--pp-line); border-radius: 999px; padding: 9px 16px; cursor: pointer;
+  background: var(--pp-surface); color: var(--pp-text); font: 600 .88rem/1.2 inherit; font-family: inherit; box-shadow: var(--pp-shadow-sm);
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+.portal-app .admin-tabs button:hover { transform: translateY(-1px); border-color: var(--pp-gold); }
+.portal-app .admin-tabs button.active { background: var(--pp-grad-gold); color: #24160b; border-color: transparent; }
+
+/* ---------- 6. Cards ---------- */
+.portal-app .summary-card, .portal-app .kpi-card, .portal-app .dash-panel, .portal-app .fee-card, .portal-app .doc-card {
+  background: var(--pp-surface); color: var(--pp-text); border: 1px solid var(--pp-line); border-radius: 16px; box-shadow: var(--pp-shadow-sm);
+}
+.portal-app .kpi-card { border-top: 3px solid var(--pp-gold); }
+.portal-app .summary-card:not(.static):hover { transform: translateY(-3px); border-color: var(--pp-gold); box-shadow: var(--pp-shadow-md); }
+.portal-app .summary-card > i { background: var(--pp-grad-top); color: var(--pp-gold-2); }
+.portal-app .summary-card small { color: var(--pp-muted); }
+.portal-app .summary-card strong { color: var(--pp-text); }
+.portal-app .fee-summary > div { background: var(--pp-grad-top); border: 1px solid rgba(228, 189, 102, .25); }
+.portal-app .fee-summary strong { color: var(--pp-gold-2); }
+.portal-app .portal-note { background: var(--pp-amber-soft); color: var(--pp-amber); border: 1px solid rgba(181, 133, 40, .28); border-radius: 12px; }
+.portal-app .day { background: var(--pp-surface-2); border-color: var(--pp-line); color: var(--pp-text); }
+.portal-app .day.present i { background: var(--pp-green-soft); color: var(--pp-green); }
+.portal-app .day.absent i { background: var(--pp-red-soft); color: var(--pp-red); }
+.portal-app .day.off i { background: var(--pp-line); color: var(--pp-muted); }
+.portal-app .task-list label { background: var(--pp-surface); border-color: var(--pp-line); color: var(--pp-text); }
+.portal-app .task-list label:hover { background: var(--pp-surface-2); border-color: var(--pp-gold); }
+.portal-app .row-sep { border-bottom: 1px solid var(--pp-line); }
+.portal-app .empty { color: var(--pp-muted); }
+
+/* ---------- 7. Tables, pills, progress ---------- */
+.portal-app .table-wrap { background: var(--pp-surface); border: 1px solid var(--pp-line); border-radius: 14px; box-shadow: var(--pp-shadow-sm); }
+.portal-app .data-table { width: 100%; color: var(--pp-text); }
+.portal-app .data-table th {
+  position: sticky; top: 0; background: var(--pp-gold-soft); color: var(--pp-muted); text-align: left;
+  font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
+}
+.portal-app .data-table th, .portal-app .data-table td { padding: 12px 14px; border-bottom: 1px solid var(--pp-line); }
+.portal-app .data-table tbody tr:last-child td { border-bottom: 0; }
+.portal-app .data-table tbody tr:hover td { background: var(--pp-gold-soft); }
+.portal-app .pill { font-weight: 700; letter-spacing: .01em; }
+.portal-app .pill-green { background: var(--pp-green-soft); color: var(--pp-green); }
+.portal-app .pill-amber { background: var(--pp-amber-soft); color: var(--pp-amber); }
+.portal-app .pill-red { background: var(--pp-red-soft); color: var(--pp-red); }
+.portal-app .pill-gray { background: var(--pp-line); color: var(--pp-muted); }
+.portal-app .progress-bar { background: var(--pp-line); border-radius: 99px; overflow: hidden; }
+.portal-app .progress-fill { background: var(--pp-grad-gold); }
+
+/* ---------- 8. Forms and buttons ---------- */
+.portal-app label { color: var(--pp-text); }
+.portal-app input, .portal-app select, .portal-app textarea {
+  background: var(--pp-surface); color: var(--pp-text); border: 1.5px solid var(--pp-line); border-radius: 11px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.portal-app input::placeholder, .portal-app textarea::placeholder { color: var(--pp-muted); opacity: .8; }
+.portal-app input:focus, .portal-app select:focus, .portal-app textarea:focus {
+  outline: none; border-color: var(--pp-gold); box-shadow: 0 0 0 4px var(--pp-gold-soft);
+}
+.portal-app input[readonly] { background: var(--pp-surface-2); color: var(--pp-muted); }
+.portal-app .btn { border-radius: 11px; font-weight: 600; transition: transform .2s, box-shadow .2s, filter .2s; }
+.portal-app .btn-primary { background: linear-gradient(180deg, #5d3f26, #3d2616); color: #fff; border: 0; box-shadow: 0 8px 18px -10px rgba(43, 27, 18, .8); }
+.portal-app .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.portal-app .btn-gold { background: var(--pp-grad-gold); color: #24160b; border: 0; box-shadow: 0 8px 18px -10px rgba(181, 133, 40, .9); }
+.portal-app .btn-gold:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.portal-app .btn-outline { background: transparent; color: var(--pp-text); border: 1.5px solid var(--pp-line); }
+.portal-app .btn-outline:hover { border-color: var(--pp-gold); background: var(--pp-gold-soft); color: var(--pp-text); }
+.portal-app .btn-outline.danger { color: var(--pp-red); }
+.portal-app .cred-box { background: var(--pp-surface-2); border: 1px dashed var(--pp-gold); border-radius: 14px; color: var(--pp-text); }
+.portal-app .cred-box code, .portal-app .teacher-pick li, .portal-app .slot { background: var(--pp-surface-2); color: var(--pp-text); }
+
+/* ---------- 9. Login dialog ---------- */
+dialog.auth { background: var(--pp-surface); color: var(--pp-text); border: 1px solid var(--pp-line); border-radius: 20px; box-shadow: var(--pp-shadow-md); }
+dialog.auth::backdrop { background: rgba(18, 10, 5, .62); backdrop-filter: blur(3px); }
+dialog.auth .auth-head h3 { color: var(--pp-text); }
+dialog.auth .auth-head p, dialog.auth .auth-note { color: var(--pp-muted); }
+dialog.auth input { background: var(--pp-surface); color: var(--pp-text); border: 1.5px solid var(--pp-line); border-radius: 11px; }
+dialog.auth input:focus { outline: none; border-color: var(--pp-gold); box-shadow: 0 0 0 4px var(--pp-gold-soft); }
+dialog.auth .auth-err { color: var(--pp-red); font-weight: 600; min-height: 1.2em; }
+
+/* ---------- 10. Processing spinner (buttons + page loader) ---------- */
+.is-loading { position: relative; cursor: progress !important; pointer-events: none; filter: saturate(.9); }
+.is-loading .pp-spin, .pp-spin {
+  display: inline-block; width: 1.05em; height: 1.05em; margin-right: .55em; vertical-align: -.17em; flex: 0 0 auto;
+  border: 2.5px solid currentColor; border-right-color: transparent; border-radius: 50%;
+  animation: ppSpin .75s linear infinite;
+}
+.is-loading > span:last-child { opacity: .92; }
+.pp-loader { display: grid; place-items: center; gap: 12px; padding: 56px 16px; color: var(--pp-muted, #74655a); text-align: center; font-weight: 600; }
+.pp-loader .pp-spin { width: 38px; height: 38px; margin: 0; border-width: 4px; color: var(--pp-gold, #b58528); }
+@keyframes ppSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .pp-spin { animation-duration: 1.6s; } }
+
+/* ---------- 11. Layout and mobile ---------- */
+.portal-app .portal-shell { grid-template-columns: 250px minmax(0, 1fr); gap: 22px; align-items: start; }
+.portal-app .portal-side { position: sticky; top: calc(var(--pp-top) + 14px); }
+.portal-app .admin-grid { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.portal-app .dash-panel { padding: 18px; }
+
+@media (min-width: 1200px) { .portal-app .portal-shell { grid-template-columns: 270px minmax(0, 1fr); gap: 28px; } }
+
+@media (max-width: 960px) {
+  .portal-app .portal-shell { display: flex; flex-direction: column; gap: 14px; }
+  .portal-app .portal-side { position: sticky; top: var(--pp-top); z-index: 20; width: 100%; padding: 8px; border-radius: 14px; }
+  .portal-app .portal-user { display: none; }
+  .portal-app .portal-tabs { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; gap: 6px; scrollbar-width: none; }
+  .portal-app .portal-tabs::-webkit-scrollbar { display: none; }
+  .portal-app .ptab { flex: 0 0 auto; white-space: nowrap; padding: 9px 13px; font-size: .86rem; }
+  .portal-app .admin-grid, .portal-app .dash-main-grid, .portal-app .dash-main-grid.even { grid-template-columns: minmax(0, 1fr) !important; }
+}
+@media (max-width: 768px) {
+  .portal-app .portal-topbar { padding: 8px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left)); flex-wrap: nowrap; }
+  .portal-app .portal-topbar strong { font-size: .88rem; max-width: 52%; line-height: 1.25; }
+  .portal-app .portal-topbar > div { display: flex; gap: 6px; flex: 0 0 auto; }
+  .portal-app .portal-topbar .btn { min-height: 38px; padding: 7px 12px; font-size: .78rem; }
+  .portal-app > .container { width: calc(100% - 24px); padding-top: 14px; }
+  .portal-app .section-header { padding: 18px 18px; border-radius: 16px; margin-bottom: 16px; }
+  .portal-app .section-header p { font-size: .88rem; }
+  .portal-app .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .portal-app .summary-card { padding: 12px; gap: 10px; }
+  .portal-app .summary-card > i { width: 38px; height: 38px; }
+  .portal-app .form-row { grid-template-columns: minmax(0, 1fr); }
+  .portal-app .dash-panel { padding: 14px; }
+  .portal-app .data-table { min-width: 560px; }
+  .portal-app .week-row { gap: 5px; }
+  .portal-app .fee-summary { grid-template-columns: minmax(0, 1fr); }
+  .portal-app { padding-bottom: max(28px, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 340px) {
+  .portal-app .summary-grid { grid-template-columns: minmax(0, 1fr); }
+  .portal-app .portal-topbar strong { font-size: .8rem; }
+  .portal-app .view-head h3 { font-size: 1.1rem; }
+}
+
+/* 2026 responsive and student analytics refinements */
+.portal-app, #ac { width:100%; max-width:100vw; }
+.portal-app .container { width:min(100% - 32px, 1440px); max-width:1440px; }
+.portal-app .admin-body { min-width:0; }
+.portal-app .admin-tabs { flex-wrap:wrap; }
+.portal-app .table-wrap { max-width:100%; overflow-x:auto; }
+.portal-app .data-table { min-width:620px; }
+.portal-app .progress-insights { margin:18px 0; overflow:hidden; }
+.portal-app .progress-chart-wrap { width:100%; min-width:0; }
+.portal-app .progress-chart-wrap canvas { display:block; width:100%; height:150px; animation: chartReveal .8s ease both; }
+.portal-app .progress-legend { display:flex; gap:18px; flex-wrap:wrap; color:var(--pp-muted); font-size:.8rem; margin-top:8px; }
+.portal-app .progress-legend span { display:inline-flex; align-items:center; gap:7px; }
+.portal-app .progress-legend i { width:9px; height:9px; border-radius:50%; display:inline-block; }
+.portal-app .progress-legend .grade-dot { background:#b58528; }
+.portal-app .progress-legend .attendance-dot { background:#269b79; }
+@keyframes chartReveal { from { opacity:.2; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+@media (max-width: 899px) {
+  .portal-app .container { width:100%; padding-left:12px; padding-right:12px; }
+  .portal-app > .container { padding-top:12px; }
+  .portal-app .section-header { padding:18px 16px; margin-bottom:14px; border-radius:16px; }
+  .portal-app .admin-tabs { flex-wrap:nowrap; overflow-x:auto; }
+  .portal-app .admin-grid, .portal-app .dash-main-grid, .portal-app .dash-main-grid.even { grid-template-columns:minmax(0,1fr) !important; }
+  .portal-app .portal-layout, .portal-app .portal-shell { grid-template-columns:minmax(0,1fr) !important; }
+  .portal-app .portal-side { position:relative; width:100%; }
+  .portal-app .kpi-grid, .portal-app .summary-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .portal-app .data-table { min-width:600px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal-app .progress-chart-wrap canvas { animation:none; }
+}
+
+/* Shared weekly schedule cards */
+.schedule-event{display:flex;align-items:center;gap:12px;padding:12px;margin:9px 0;border:1px solid var(--pp-line,#e6dac7);border-radius:14px;background:var(--pp-surface,#fffdf9);box-shadow:0 8px 20px -16px rgba(38,25,15,.35);animation:scheduleIn .35s ease both}
+.schedule-date{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:58px;padding:8px 6px;border-radius:11px;background:linear-gradient(145deg,#3a2516,#6a4725);color:#fff}
+.schedule-date b{font-size:.8rem}.schedule-date span{font-size:.72rem;color:#f0dba8}.schedule-info{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}.schedule-info strong{font-size:.9rem}.schedule-info small{color:var(--pp-muted,#74655a);font-size:.78rem}
+@keyframes scheduleIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* Buraq advanced weekly timetable + pinned portal headings */
+.portal-app .portal-topbar{position:sticky;top:0;z-index:60}
+.portal-app .section-header{position:sticky;top:var(--pp-top,58px);z-index:35;background:var(--pp-bg,#f4efe5);padding:12px 0 10px;margin-bottom:12px}
+.portal-app .portal-main>.portal-view>.view-head{position:sticky;top:calc(var(--pp-top,58px) + 2px);z-index:24;background:var(--pp-bg,#f4efe5);padding:12px 0 14px;margin:0 0 14px;border-bottom:1px solid var(--pp-line,#e6dac7)}
+#teacherApp .admin-tabs,#teacherTabs{position:sticky;top:58px;z-index:40;background:var(--pp-bg,#f4efe5);padding:10px 0}
+.week-timetable{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.timetable-day{background:var(--pp-surface,#fffdf9);border:1px solid var(--pp-line,#e6dac7);border-radius:16px;padding:12px;box-shadow:0 8px 22px -18px rgba(0,0,0,.45);min-width:0}
+.timetable-day>header{display:flex;justify-content:space-between;gap:8px;align-items:center;padding-bottom:9px;border-bottom:1px solid var(--pp-line,#e6dac7);font-size:.92rem}
+.timetable-day>header span,.timetable-empty{color:var(--pp-muted,#887b6b);font-size:.78rem}
+.timetable-class{display:grid;gap:5px;margin-top:10px;padding:11px;border-radius:12px;background:linear-gradient(135deg,rgba(181,133,40,.12),rgba(181,133,40,.035));border-left:3px solid var(--pp-gold,#b58528)}
+.timetable-class time{font-weight:700;font-variant-numeric:tabular-nums;color:var(--pp-gold,#9a6d1c);font-size:.88rem}
+.timetable-class small{color:var(--pp-muted,#887b6b)}
+.timetable-class a{font-size:.82rem;font-weight:700}
+.timetable-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 18px}
+.timetable-summary>div{padding:13px;border-radius:14px;background:var(--pp-surface,#fffdf9);border:1px solid var(--pp-line,#e6dac7);display:grid;gap:5px;min-width:0}
+.timetable-summary small{color:var(--pp-muted,#887b6b)}.timetable-summary strong{font-size:1rem;overflow-wrap:anywhere}
+.schedule-request-panel{margin-top:18px;padding:18px;border:1px solid var(--pp-line,#e6dac7);border-radius:16px}
+@media(max-width:680px){.week-timetable{grid-template-columns:1fr}.timetable-summary{grid-template-columns:1fr 1fr}.timetable-summary>div:last-child{grid-column:1/-1}}
+
+/* Final sticky portal chrome fix: keep the brown title bar pinned on phones and desktop. */
+.portal-app .portal-topbar{position:sticky!important;top:0!important;z-index:120!important;min-height:58px;flex-wrap:nowrap!important;backdrop-filter:blur(14px)}
+@media(max-width:800px){.portal-app .portal-topbar{position:sticky!important;top:0!important;z-index:120!important;min-height:56px;flex-wrap:nowrap!important;padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left))!important}.portal-app .portal-topbar>div{display:flex!important;flex-wrap:nowrap!important;gap:6px!important}.portal-app .portal-topbar .btn{white-space:nowrap}}
+.lesson-detail-box{padding:14px;margin:12px 0;border:1px solid var(--pp-line,#e6dac7);border-radius:14px;background:var(--pp-surface,#fffdf9)}.lesson-detail-box h4{margin:0 0 10px;color:var(--pp-gold,#9a6d1c)}
+
+/* Premium Buraq Progress Analytics — warm ivory, deep walnut and muted gold */
+.portal-app .learning-analytics{margin:20px 0 24px;color:var(--pp-text);min-width:0}
+.portal-app .analytics-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:0 0 14px;padding:2px 1px}
+.portal-app .analytics-eyebrow,.portal-app .analytics-kicker{display:block;color:#a47b35;font-size:.65rem;font-weight:800;letter-spacing:.13em;margin-bottom:6px}
+.portal-app .analytics-heading h3{font-size:1.35rem;margin:0 0 5px;color:var(--pp-text);display:flex;gap:9px;align-items:center}
+.portal-app .analytics-heading h3 i{color:#b58a3b}
+.portal-app .analytics-heading p,.portal-app .analytics-card-head p{font-size:.8rem;color:var(--pp-muted);margin:0;line-height:1.5}
+.portal-app .analytics-range{display:flex;gap:4px;padding:4px;background:#eee7da;border:1px solid #e1d5c2;border-radius:12px;flex-shrink:0}
+.portal-app .analytics-range button{border:0;background:transparent;color:#675640;padding:8px 12px;border-radius:8px;font-size:.75rem;font-weight:700;cursor:pointer}
+.portal-app .analytics-range button.active{background:#4a2e1b;color:#fff;box-shadow:0 3px 9px #3b241b26}
+.portal-app .analytics-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(245px,.82fr);gap:14px;align-items:start}
+.portal-app .analytics-column{display:grid;gap:14px;min-width:0}
+.portal-app .analytics-card{background:linear-gradient(145deg,#fffefa,#fff);border:1px solid #e9dfcf;border-radius:17px;padding:17px;box-shadow:0 8px 24px rgba(63,43,25,.055);min-width:0;overflow:hidden}
+.portal-app .analytics-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.portal-app .analytics-card-head h4{font-size:1rem;color:#342719;margin:0 0 3px;font-weight:800}
+.portal-app .analytics-icon{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#f5eddd;color:#a47b35;flex-shrink:0}
+.portal-app .analytics-chart-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:17px 0 4px;padding:12px;background:#faf6ee;border-radius:12px}
+.portal-app .analytics-chart-summary div{min-width:0}
+.portal-app .analytics-chart-summary small{display:block;font-size:.68rem;color:#817665;margin-bottom:4px}
+.portal-app .analytics-chart-summary strong{font-size:1.08rem;color:#3d291b;font-weight:800}
+.portal-app .analytics-chart-box{height:190px;position:relative;width:100%;margin-top:8px}
+.portal-app .analytics-chart-box canvas{display:block;width:100%;height:100%}
+.portal-app .analytics-legend{display:flex;gap:18px;align-items:center;flex-wrap:wrap;color:#776d60;font-size:.72rem;margin-top:4px}
+.portal-app .legend-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px}
+.portal-app .legend-grade{background:#b58a3b}.portal-app .legend-attendance{background:#39856c}
+.portal-app .attendance-progress-track{height:10px;background:#eee6d8;border-radius:20px;overflow:hidden;margin:23px 0 15px}
+.portal-app .attendance-progress-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#9b7130,#d4ad60);border-radius:20px;transition:width 1s ease}
+.portal-app .attendance-breakdown{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;text-align:center}
+.portal-app .attendance-breakdown b{display:block;color:#3b2a1c;font-size:1.15rem}.portal-app .attendance-breakdown small{font-size:.68rem;color:#827767}
+.portal-app .analytics-latest-report{font-size:.82rem;color:#625747;line-height:1.6;margin-top:12px;overflow-wrap:anywhere}
+.portal-app .analytics-latest-report strong{color:#3e2b1d}.portal-app .analytics-empty{color:#958a7b}
+.portal-app .activity-chart-box{height:180px;margin-top:18px}
+.portal-app .analytics-activity-foot{border-top:1px dashed #e7ddce;padding-top:11px;margin-top:7px;color:#887b69;font-size:.72rem}
+.portal-app .analytics-activity-foot strong{color:#4b321f;font-size:.9rem;margin-right:5px}
+.portal-app .lesson-mix-visual{height:185px;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 0 4px}
+.portal-app .lesson-mix-bubble{border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:inset 0 0 0 1px #fff9;min-width:0}
+.portal-app .lesson-mix-bubble strong{font-size:1.35rem;line-height:1.1}.portal-app .lesson-mix-bubble span{font-size:.68rem;margin-top:4px;font-weight:700}
+.portal-app .lesson-mix-hifz{width:116px;height:116px;background:#efe6d4;color:#765321}.portal-app .lesson-mix-nazra{width:88px;height:88px;background:#dcebe3;color:#286b54}.portal-app .lesson-mix-other{width:62px;height:62px;background:#f3e2dc;color:#8d4e37}
+.portal-app .lesson-mix-other strong{font-size:1rem}.portal-app .lesson-mix-note{text-align:center;color:#887b69;font-size:.72rem;border-top:1px dashed #e7ddce;padding-top:10px}
+.portal-app .goal-ring-wrap{display:grid;place-items:center;padding:20px 0 8px}
+.portal-app .goal-ring{width:178px;height:178px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#b58a3b 0deg,#b58a3b 0deg,#eee6d8 0deg 360deg);position:relative;transition:background 1s ease}
+.portal-app .goal-ring:before{content:"";position:absolute;inset:12px;border-radius:50%;background:#fffefa;box-shadow:inset 0 0 0 1px #f0e8dc}
+.portal-app .goal-ring>div{position:relative;z-index:1;text-align:center}.portal-app .goal-ring strong{display:block;font-size:2rem;color:#3c291b}.portal-app .goal-ring small{color:#897c6b;font-size:.72rem}
+.portal-app .goal-ring-caption{text-align:center;display:grid;gap:4px}.portal-app .goal-ring-caption strong{font-size:.95rem;color:#49311f}.portal-app .goal-ring-caption span{font-size:.72rem;color:#897c6b}
+.portal-app .target-number{display:flex;align-items:baseline;gap:8px;margin:22px 0 14px}.portal-app .target-number strong{font-size:2.1rem;color:#4a2e1b}.portal-app .target-number span{font-size:.75rem;color:#827665}
+.portal-app .target-segments{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.portal-app .target-segments i{height:8px;border-radius:8px;background:#eee5d6}.portal-app .target-segments i.filled{background:linear-gradient(90deg,#9a6c2c,#d2ad65)}
+.portal-app .target-caption{font-size:.73rem;color:#887b69;margin:11px 0 0;line-height:1.5}
+body.dark .portal-app .analytics-card{background:linear-gradient(145deg,#30271f,#241d18);border-color:#514333;box-shadow:0 8px 24px #0003}
+body.dark .portal-app .analytics-card-head h4,body.dark .portal-app .analytics-chart-summary strong,body.dark .portal-app .attendance-breakdown b,body.dark .portal-app .analytics-activity-foot strong,body.dark .portal-app .goal-ring strong,body.dark .portal-app .goal-ring-caption strong,body.dark .portal-app .target-number strong{color:#f4eadb}
+body.dark .portal-app .analytics-chart-summary{background:#3a3026}body.dark .portal-app .goal-ring:before{background:#30271f;box-shadow:inset 0 0 0 1px #514333}
+body.dark .portal-app .analytics-range{background:#30271f;border-color:#514333}body.dark .portal-app .analytics-range button{color:#e8dac3}body.dark .portal-app .analytics-range button.active{background:#c49a50;color:#24190f}
+body.dark .portal-app .attendance-progress-track,body.dark .portal-app .target-segments i{background:#514333}
+@media(max-width:1100px){.portal-app .analytics-layout{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.portal-app .analytics-column:last-child{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.portal-app .analytics-heading{align-items:flex-start;flex-direction:column}.portal-app .analytics-range{width:100%}.portal-app .analytics-range button{flex:1}.portal-app .analytics-layout{grid-template-columns:minmax(0,1fr)}.portal-app .analytics-column:last-child{grid-column:auto;grid-template-columns:minmax(0,1fr)}.portal-app .analytics-card{padding:14px}.portal-app .analytics-chart-summary{gap:5px;padding:10px}.portal-app .analytics-chart-summary strong{font-size:.95rem}.portal-app .analytics-chart-summary small{font-size:.62rem}.portal-app .lesson-mix-visual{transform:scale(.94)}}
+
+
+/* =========================================================
+   BURAQ PORTAL REPAIR — stable contrast, sticky sidebar,
+   dashboard charts and desktop-first responsive layout.
+   ========================================================= */
+.portal-app .section-header{
+  position:sticky!important;top:var(--pp-top,58px)!important;z-index:45!important;
+  background:var(--pp-grad-top,#24160d)!important;
+  color:#fff!important;padding:22px 26px!important;margin:0 0 18px!important;
+  border:1px solid rgba(228,189,102,.32)!important;border-radius:18px!important;
+  box-shadow:0 10px 28px rgba(34,22,12,.18)!important;
+}
+.portal-app .section-header .sub-heading{color:#f0d58d!important;background:rgba(228,189,102,.15)!important}
+.portal-app .section-header h2{color:#fff!important;visibility:visible!important;opacity:1!important}
+.portal-app .section-header p{color:#f0e8dc!important;visibility:visible!important;opacity:1!important}
+.portal-app .portal-shell{display:grid!important;grid-template-columns:minmax(235px,270px) minmax(0,1fr)!important;align-items:start!important;gap:22px!important}
+.portal-app .portal-side{
+  position:sticky!important;top:calc(var(--pp-top,58px) + 16px)!important;align-self:start!important;
+  width:auto!important;max-height:calc(100dvh - var(--pp-top,58px) - 30px)!important;
+  overflow-y:auto!important;overscroll-behavior:contain;border-radius:18px!important;
+  scrollbar-width:thin;scrollbar-color:#a98242 #2c1d12;
+}
+.portal-app .portal-tabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:5px;overflow:visible!important}
+.portal-app .ptab{width:100%;justify-content:flex-start;text-align:left;min-height:43px}
+.portal-app .portal-main{min-width:0!important;width:100%!important}
+.portal-app .portal-main>.portal-view>.view-head{background:var(--pp-bg,#f4efe5)!important;color:var(--pp-text,#382719)!important}
+.portal-app .learning-analytics{display:block!important;visibility:visible!important;opacity:1!important;width:100%;min-width:0}
+.portal-app .analytics-layout{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(230px,.82fr)!important}
+.portal-app .analytics-card{color:#382719!important}
+.portal-app .analytics-card-head h4,.portal-app .analytics-chart-summary strong,.portal-app .attendance-breakdown b,.portal-app .goal-ring strong{color:#382719!important}
+.portal-app .analytics-card-head p,.portal-app .analytics-chart-summary small,.portal-app .attendance-breakdown small,.portal-app .analytics-latest-report,.portal-app .analytics-activity-foot{color:#655747!important}
+.portal-app .analytics-chart-box{min-height:180px}
+.portal-app .analytics-chart-box canvas{width:100%!important;max-width:100%;display:block!important;visibility:visible!important}
+.portal-app .analytics-range button{color:#5b4935!important}
+.portal-app .analytics-range button.active{color:#fff!important}
+.portal-app .goal-ring:before{background:#fffefa!important}
+.portal-app .analytics-empty-state{padding:10px 12px;margin-top:8px;border-radius:10px;background:#f8f2e8;color:#6c5a45;font-size:.78rem}
+@media(max-width:1100px){
+ .portal-app .analytics-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+ .portal-app .analytics-column:last-child{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:899px){
+ .portal-app .portal-shell{display:flex!important;flex-direction:column!important;gap:14px!important}
+ .portal-app .portal-side{position:sticky!important;top:var(--pp-top,58px)!important;z-index:80!important;width:100%!important;max-height:none!important;overflow:visible!important;padding:8px!important}
+ .portal-app .portal-user{display:none!important}
+ .portal-app .portal-tabs{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important}
+ .portal-app .portal-tabs::-webkit-scrollbar{display:none}
+ .portal-app .ptab{width:auto!important;flex:0 0 auto!important;white-space:nowrap!important}
+ .portal-app .section-header{top:var(--pp-top,56px)!important;padding:16px!important}
+ .portal-app .analytics-layout{grid-template-columns:minmax(0,1fr)!important}
+ .portal-app .analytics-column:last-child{grid-column:auto;grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+ .portal-app .analytics-heading{align-items:flex-start;flex-direction:column}
+ .portal-app .analytics-range{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+ .portal-app .analytics-range button{padding:9px 5px}
+ .portal-app .analytics-card{padding:14px;border-radius:14px}
+ .portal-app .analytics-chart-summary{grid-template-columns:repeat(3,minmax(0,1fr));padding:9px;gap:5px}
+ .portal-app .analytics-chart-summary strong{font-size:.95rem}
+ .portal-app .attendance-breakdown{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
+}
+body.dark .portal-app .section-header{background:linear-gradient(135deg,#100b07,#2b1b10 60%,#493019)!important}
+body.dark .portal-app .portal-main>.portal-view>.view-head{background:#17120e!important;color:#f1e8dc!important}
+body.dark .portal-app .analytics-card{color:#f2e9dd!important}
+body.dark .portal-app .analytics-card-head h4,body.dark .portal-app .analytics-chart-summary strong,body.dark .portal-app .attendance-breakdown b,body.dark .portal-app .goal-ring strong{color:#f2e9dd!important}
+body.dark .portal-app .analytics-card-head p,body.dark .portal-app .analytics-chart-summary small,body.dark .portal-app .attendance-breakdown small,body.dark .portal-app .analytics-latest-report,body.dark .portal-app .analytics-activity-foot{color:#d1c2ad!important}
+body.dark .portal-app .analytics-chart-summary,body.dark .portal-app .analytics-range{background:#3a2d20;border-color:#5b4935}
+body.dark .portal-app .analytics-range button{color:#e8d9c3!important}
+body.dark .portal-app .goal-ring:before{background:#30271f!important}
+/* Allow the active portal document to scroll so sticky header/sidebar can work. */
+body.no-scroll:has(.portal-app:not([hidden])){overflow-x:hidden!important;overflow-y:auto!important}
