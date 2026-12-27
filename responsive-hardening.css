@@ -1,0 +1,72 @@
+/* Buraq Institute responsive hardening — preserves the original chocolate / gold identity. */
+:root{--bq-brand:#2b1b12;--bq-gold:#d4af37;--bq-brown:#8a6a49;--bq-safe-top:env(safe-area-inset-top,0px);--bq-safe-bottom:env(safe-area-inset-bottom,0px)}
+html{max-width:100%;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{max-width:100%;overflow-x:clip}
+img,video,canvas,svg,iframe{max-width:100%}
+button,input,select,textarea{font:inherit;max-width:100%}
+button,a,[role=button]{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--bq-gold);outline-offset:3px}
+.container,.section,.portal-app,.portal-app>.container,.portal-main,.portal-view{min-width:0}
+.table-wrap,.table-responsive,.data-table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.data-table{min-width:620px}
+input,select,textarea{scroll-margin-top:90px}
+@media(max-width:1100px){.container{width:100%;max-width:100%}.admin-grid,.dashboard-grid,.dash-grid,.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){
+  .container{padding-inline:16px}
+  .portal-app>.container{padding-left:12px!important;padding-right:12px!important}
+  .portal-app .portal-topbar{padding-left:max(12px,var(--bq-safe-left,0px))!important;padding-right:12px!important}
+  .portal-app .portal-topbar>div{min-width:0;flex-wrap:wrap;justify-content:flex-end}
+  .portal-app .pt-sub,.portal-app .pt-date{display:none!important}
+  .admin-grid,.dashboard-grid,.dash-grid,.stats-grid,.feature-grid,.course-grid,.teacher-grid,.review-grid{grid-template-columns:minmax(0,1fr)!important}
+  .portal-app .portal-shell{grid-template-columns:minmax(0,1fr)!important}
+  .portal-app .portal-main{padding-inline:2px!important}
+  .portal-app .admin-tabs{max-width:100%;overscroll-behavior-x:contain}
+  .modal,.dialog,.pay-dialog,.doc-dialog{width:min(96vw,680px);max-width:96vw;max-height:calc(100dvh - 24px);overflow:auto}
+}
+@media(max-width:600px){
+  body{font-size:15px}
+  .container{padding-inline:14px}
+  .nav-container{min-height:62px;height:auto;gap:8px}
+  .brand-name{font-size:.94rem;letter-spacing:.6px}
+  .nav-actions{gap:6px;flex-wrap:wrap}
+  .hero{min-height:unset}
+  .hero h1{font-size:clamp(1.8rem,8vw,2.6rem);line-height:1.18}
+  .section{padding-block:44px}
+  .section-header{padding:14px!important}
+  .form-row,.two-col,.grid-2,.grid-3{grid-template-columns:minmax(0,1fr)!important}
+  input,select,textarea{font-size:16px!important;min-height:44px}
+  button,.btn,.ptab{min-height:42px}
+  .portal-app{padding-bottom:var(--bq-safe-bottom)}
+  .portal-app .portal-topbar{padding-top:var(--bq-safe-top)!important;min-height:calc(56px + var(--bq-safe-top))!important;height:auto!important}
+  .portal-app .portal-topbar strong{font-size:.9rem}
+  .portal-app .portal-topbar .btn{min-height:38px!important;padding-inline:10px!important}
+  .portal-app .section-header h2{font-size:1.12rem!important}
+  .portal-app .portal-tabs{gap:6px!important}
+  .portal-app .ptab{padding:10px 13px!important;font-size:.88rem!important}
+  .portal-app .admin-tabs button{padding:10px 13px!important;font-size:.88rem!important}
+  .portal-app .dash-panel{padding:14px!important}
+  .data-table{min-width:560px}
+}
+@media(max-width:380px){
+  .container{padding-inline:11px}
+  .brand-sub{display:none}
+  .portal-app .pt-brand .pt-role{display:none}
+  .portal-app .portal-topbar>div{gap:5px}
+  .portal-app .portal-topbar .btn{font-size:.78rem!important;padding-inline:8px!important}
+}
+@media(min-width:801px) and (max-width:1180px){
+  .portal-app .portal-shell{grid-template-columns:minmax(210px,245px) minmax(0,1fr)!important;gap:12px!important}
+  .portal-app .portal-app-grid,.portal-app .admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(orientation:landscape) and (max-height:520px){
+  .portal-app .portal-topbar{min-height:46px!important;height:46px!important}
+  .portal-app>.container{padding-top:7px!important}
+  .portal-app .section-header{margin-bottom:6px!important;padding:7px 12px!important}
+  .portal-app .portal-main{padding-bottom:18px!important}
+}
+body.dark .table-wrap,body.dark .table-responsive{color:var(--text-dark)}
+body.dark .portal-app input,body.dark .portal-app select,body.dark .portal-app textarea{background:var(--pp-surface-2,#231a13);color:var(--pp-text,#f3e9da);border-color:var(--pp-line,#35271b)}
+body.dark .portal-app input::placeholder,body.dark .portal-app textarea::placeholder{color:var(--pp-muted,#b4a595)}
+body.dark .portal-app .view-head{color:var(--pp-text,#f3e9da)}
+body.dark .portal-app .view-head h3,body.dark .portal-app .view-head h2{color:var(--pp-text,#f3e9da)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

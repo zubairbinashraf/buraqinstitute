@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zubairbinashraf.github.io/buraqinstitute/sitemap.xml

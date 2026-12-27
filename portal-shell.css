@@ -1,0 +1,316 @@
+/* =====================================================================
+   Buraq portals: app-shell layout + professional polish.
+   Loaded LAST. Each portal is a fixed full-screen app: the top bar, the
+   heading, the sidebar (student) and the tab bar (admin/teacher) never
+   scroll away; only the content area scrolls.
+   ===================================================================== */
+:root{--ps-top:56px;--ps-side:268px;--ps-radius:16px}
+
+/* ---------- 1. App shell ---------- */
+.portal-app:not([hidden]){position:fixed!important;inset:0!important;z-index:3000!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;margin:0!important;padding:0!important}
+.portal-app[hidden]{display:none!important}
+body:has(.portal-app:not([hidden])){overflow:hidden!important}
+.portal-app .portal-topbar{position:relative!important;top:auto!important;flex:0 0 auto;z-index:5!important;min-height:var(--ps-top);padding:0 clamp(12px,3vw,28px)!important;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.portal-app .portal-topbar strong{font-size:1rem;letter-spacing:.02em}
+.portal-app .portal-topbar>div{display:flex;gap:8px;align-items:center}
+
+/* container holds heading + (shell | tabs+view) */
+.portal-app>.container{flex:1 1 auto!important;min-height:0!important;width:100%!important;max-width:1500px!important;margin:0 auto!important;padding:14px clamp(12px,2.4vw,28px) 0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+
+/* compact heading banner (never scrolls) */
+.portal-app .section-header{position:relative!important;top:auto!important;flex:0 0 auto;display:flex!important;align-items:center;gap:6px 18px;flex-wrap:wrap;margin:0 0 12px!important;padding:12px 20px!important;border-radius:14px!important;z-index:2!important}
+.portal-app .section-header .sub-heading{order:0;margin:0;font-size:.62rem;padding:3px 10px}
+.portal-app .section-header h2{order:1;margin:0!important;font-size:clamp(1.05rem,2.6vw,1.35rem)!important}
+.portal-app .section-header p{order:2;flex:1 1 260px;margin:0!important;font-size:.82rem!important;opacity:.8}
+@media(max-width:700px){.portal-app .section-header p{display:none}.portal-app .section-header{padding:9px 14px!important;margin-bottom:8px!important}}
+
+/* ---------- 2. Student: pinned sidebar + scrolling content ---------- */
+.portal-app .portal-shell{flex:1 1 auto;min-height:0;display:grid!important;grid-template-columns:var(--ps-side) minmax(0,1fr)!important;gap:18px!important;align-items:stretch!important;overflow:hidden}
+.portal-app .portal-side{position:relative!important;top:auto!important;max-height:none!important;height:100%;min-height:0;overflow-y:auto!important;overscroll-behavior:contain;border-radius:var(--ps-radius)!important;padding:14px!important;scrollbar-width:thin;scrollbar-color:rgba(228,189,102,.45) transparent;box-shadow:0 14px 34px -20px rgba(30,18,8,.6)}
+.portal-app .portal-side::-webkit-scrollbar{width:6px}.portal-app .portal-side::-webkit-scrollbar-thumb{background:rgba(228,189,102,.4);border-radius:6px}
+.portal-app .portal-main{min-height:0;height:100%;overflow-y:auto!important;overflow-x:hidden;padding:2px 6px 40px 2px;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#cdb78f transparent;-webkit-overflow-scrolling:touch}
+.portal-app .portal-main>.portal-view>.view-head{position:sticky!important;top:0!important;z-index:6;margin:0 0 16px!important;padding:6px 0 12px!important;backdrop-filter:blur(8px)}
+
+/* sidebar items */
+.portal-app .portal-user{display:flex;align-items:center;gap:12px;padding:6px 6px 14px;margin-bottom:8px;border-bottom:1px solid rgba(228,189,102,.2)}
+.portal-app .portal-tabs{gap:4px!important}
+.portal-app .ptab{position:relative;display:flex;align-items:center;gap:12px;border-radius:12px!important;padding:11px 14px!important;font-weight:600;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
+.portal-app .ptab i{width:20px;text-align:center;opacity:.85;transition:transform .2s}
+.portal-app .ptab:hover{transform:translateX(3px)}
+.portal-app .ptab:hover i{transform:scale(1.12)}
+.portal-app .ptab.active{box-shadow:0 8px 18px -10px rgba(181,133,40,.9)}
+.portal-app .ptab.active::before{content:"";position:absolute;left:-14px;top:22%;bottom:22%;width:4px;border-radius:0 4px 4px 0;background:#e4bd66}
+.portal-app .ptab:focus-visible,.portal-app .admin-tabs button:focus-visible{outline:2px solid #e4bd66;outline-offset:2px}
+
+/* ---------- 3. Admin / Teacher: pinned tab bar + scrolling view ---------- */
+.portal-app .admin-body{display:flex!important;flex-direction:column!important}
+.portal-app .admin-tabs,#teacherApp .admin-tabs,#teacherTabs{position:relative!important;top:auto!important;flex:0 0 auto;z-index:4;display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;margin:0 0 12px!important;padding:6px!important;border-radius:14px;background:var(--pp-surface,#fffdf9)!important;border:1px solid var(--pp-line,#e6dac7);box-shadow:0 10px 24px -20px rgba(38,25,15,.55);scrollbar-width:none}
+.portal-app .admin-tabs::-webkit-scrollbar{display:none}
+.portal-app .admin-tabs button{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border:0!important;border-radius:10px!important;padding:10px 16px!important;background:transparent;font-weight:600;transition:background .2s,color .2s,transform .2s}
+.portal-app .admin-tabs button:hover{background:var(--pp-gold-soft,rgba(181,133,40,.13))}
+.portal-app .admin-tabs button.active{background:var(--pp-grad-gold,linear-gradient(135deg,#b58528,#e4bd66))!important;color:#24160b!important;box-shadow:0 8px 16px -10px rgba(181,133,40,.9)}
+#adminView,#tBody{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:2px 6px 48px 2px;scrollbar-width:thin;scrollbar-color:#cdb78f transparent;-webkit-overflow-scrolling:touch}
+
+/* ---------- 4. Phones / tablets ---------- */
+@media(max-width:899px){
+  .portal-app .portal-shell{display:flex!important;flex-direction:column!important;gap:8px!important;overflow:hidden}
+  .portal-app .portal-side{flex:0 0 auto;height:auto!important;overflow:visible!important;padding:6px!important;border-radius:14px!important}
+  .portal-app .portal-user{display:none!important}
+  .portal-app .portal-tabs{flex-direction:row!important;overflow-x:auto!important;scrollbar-width:none}
+  .portal-app .portal-tabs::-webkit-scrollbar{display:none}
+  .portal-app .ptab{flex:0 0 auto;width:auto!important;padding:9px 13px!important;white-space:nowrap}
+  .portal-app .ptab.active::before{display:none}
+  .portal-app .portal-main{flex:1 1 auto;height:auto}
+}
+
+/* ---------- 5. Professional polish ---------- */
+.portal-app .dash-panel,.portal-app .c{border-radius:var(--ps-radius)!important;border:1px solid var(--pp-line,#e6dac7)!important;box-shadow:0 1px 2px rgba(38,25,15,.05),0 12px 28px -22px rgba(38,25,15,.45)!important;transition:box-shadow .25s,transform .25s}
+.portal-app .dash-panel:hover{box-shadow:0 1px 2px rgba(38,25,15,.06),0 18px 34px -22px rgba(38,25,15,.5)!important}
+.portal-app .dash-panel+.dash-panel{margin-top:16px}
+.portal-app .portal-view{animation:psIn .35s ease both}
+@keyframes psIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.portal-app .portal-view{animation:none}.portal-app *{scroll-behavior:auto!important}}
+.portal-app input,.portal-app select,.portal-app textarea{border-radius:11px;transition:border-color .2s,box-shadow .2s}
+.portal-app input:focus,.portal-app select:focus,.portal-app textarea:focus{outline:none;border-color:var(--pp-gold,#b58528);box-shadow:0 0 0 4px var(--pp-gold-soft,rgba(181,133,40,.15))}
+.portal-app .btn{border-radius:11px;font-weight:600;transition:transform .18s,box-shadow .18s,filter .18s}
+.portal-app .btn:hover{transform:translateY(-1px);filter:brightness(1.04)}
+.portal-app .btn:active{transform:translateY(0)}
+.portal-app .nav-badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#c0392b;color:#fff;font-size:.7rem;font-weight:700;line-height:1}
+.portal-app table{border-collapse:separate;border-spacing:0;width:100%}
+.portal-app table th{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:11px 12px}
+.portal-app table td{padding:12px;border-top:1px solid var(--pp-line,#eee3d0)}
+.portal-app table tbody tr{transition:background .15s}
+.portal-app table tbody tr:hover{background:var(--pp-gold-soft,rgba(181,133,40,.07))}
+.portal-app .empty,.portal-app .empty-li{padding:22px;text-align:center;border:1px dashed var(--pp-line,#e0d3bd);border-radius:14px;color:var(--pp-muted,#7a6b5c);background:rgba(181,133,40,.04)}
+
+/* ---------- 6. Schedule request pipeline UI ---------- */
+.sr-toolbar{display:flex;gap:10px;margin:0 0 14px}
+.sr-loading{display:flex;align-items:center;gap:10px;padding:22px;color:var(--pp-muted,#7a6b5c);font-weight:600}
+.sr-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.sr-stats>div{padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(181,133,40,.14),rgba(181,133,40,.04));border:1px solid var(--pp-line,#e6dac7)}
+.sr-stats b{display:block;font-size:1.55rem;line-height:1.1;color:var(--pp-gold,#9a6d1c)}
+.sr-stats small{color:var(--pp-muted,#7a6b5c)}
+.sr-h{display:flex;align-items:center;gap:9px;margin:20px 0 10px;font-size:1rem;color:var(--pp-text,#26190f)}
+.sr-h i{color:var(--pp-gold,#b58528)}
+.sr-count{margin-left:4px;padding:2px 9px;border-radius:999px;background:#c0392b;color:#fff;font-size:.72rem}
+.sr-list{display:grid;gap:12px}
+.sr-card{padding:14px 16px;border:1px solid var(--pp-line,#e6dac7);border-radius:14px;background:var(--pp-surface,#fffdf9);color:var(--pp-text,#26190f)}
+.sr-card.is-pending{border-left:4px solid #d9a03a}
+.sr-card header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sr-card header>div{flex:1;min-width:0}
+.sr-card header small{display:block;color:var(--pp-muted,#7a6b5c);font-size:.76rem}
+.sr-av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:linear-gradient(135deg,#e4bd66,#b58528);color:#24160b;flex:0 0 auto}
+.sr-pill{padding:4px 11px;border-radius:999px;font-size:.72rem;font-weight:700;white-space:nowrap}
+.sr-pill.wait{background:#fdf1d6;color:#8a5a00}.sr-pill.ok{background:#dff3e7;color:#17683b}.sr-pill.no{background:#fbe3e0;color:#a8322a}.sr-pill.done{background:#e9e5dc;color:#5b4d3e}
+.sr-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sr-facts>div{padding:9px 11px;border-radius:11px;background:rgba(181,133,40,.07);min-width:0}
+.sr-facts small{display:block;color:var(--pp-muted,#7a6b5c);font-size:.7rem;text-transform:uppercase;letter-spacing:.07em}
+.sr-facts b{display:block;font-size:.92rem;overflow-wrap:anywhere}.sr-facts em{font-style:normal;color:var(--pp-muted,#7a6b5c);font-size:.76rem}
+.sr-note{margin:10px 0 0;padding:8px 12px;border-left:3px solid #e4bd66;color:var(--pp-muted,#6b5b4b);font-style:italic;font-size:.88rem}
+.sr-done{margin:10px 0 0;font-size:.85rem;color:#17683b}.sr-done.no{color:#a8322a}
+.sr-actions{margin-top:12px;padding-top:12px;border-top:1px dashed var(--pp-line,#e0d3bd)}
+.sr-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sr-fields label:last-child,.sr-reason{grid-column:1/-1}
+.sr-card label{display:block;font-size:.78rem;font-weight:600;color:var(--pp-muted,#6b5b4b)}
+.sr-card input,.sr-card select{width:100%;min-height:42px;margin-top:4px;padding:8px 11px;border:1.5px solid var(--pp-line,#e0d3bd);background:var(--pp-surface,#fff);color:var(--pp-text,#26190f);font:inherit;font-size:.9rem}
+.sr-reason{margin-top:10px}
+.sr-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sr-btns .b,.sr-class .b{border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;color:#fff;font-family:inherit}
+.sr-btns .b.g{background:#1f9d57}.sr-btns .b.r,.sr-class .b.r{background:#a8322a}.sr-btns .b:disabled,.sr-class .b:disabled{opacity:.6;cursor:wait}
+.sr-class .b.sm{padding:6px 11px;font-size:.78rem}
+.sr-err{margin:10px 0 0;padding:9px 12px;border-radius:10px;background:#fbe3e0;color:#a8322a;font-weight:600;font-size:.86rem}
+.sr-empty{padding:18px;text-align:center;color:var(--pp-muted,#7a6b5c);border:1px dashed var(--pp-line,#e0d3bd);border-radius:12px}
+.sr-hist{margin-top:12px}.sr-hist summary{cursor:pointer;font-weight:600;color:var(--pp-gold,#9a6d1c);padding:6px 0}.sr-hist .sr-list{margin-top:8px}
+.sr-pub section{margin-bottom:12px}.sr-pub h5{margin:0 0 6px;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--pp-muted,#7a6b5c)}
+.sr-class{display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:6px;border-radius:12px;background:var(--pp-surface,#fffdf9);border:1px solid var(--pp-line,#e6dac7)}
+.sr-class time{font-weight:700;font-size:.82rem;color:var(--pp-gold,#9a6d1c);min-width:128px;font-variant-numeric:tabular-nums}
+.sr-class>div{flex:1;min-width:0}.sr-class small{display:block;color:var(--pp-muted,#7a6b5c)}
+.sr-mini{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 12px;border-radius:12px;border:1px solid var(--pp-line,#e6dac7);background:var(--pp-surface,#fffdf9)}
+.sr-mini small{display:block;color:var(--pp-muted,#7a6b5c);font-size:.78rem}.sr-mini small.ok{color:#17683b}.sr-mini small.no{color:#a8322a}
+.sr-list.compact{gap:8px}
+@media(max-width:620px){.sr-facts,.sr-stats{grid-template-columns:1fr 1fr}.sr-fields{grid-template-columns:1fr}.sr-class{flex-wrap:wrap}.sr-class time{min-width:0;width:100%}}
+
+/* Admin Center schedule tab layout */
+#ac .schedule-manager-grid{grid-column:1/-1;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important}
+@media(max-width:1099px){#ac .schedule-manager-grid{grid-template-columns:minmax(0,1fr)!important}}
+#ac .sr-card input,#ac .sr-card select{margin:4px 0 0}
+
+/* ---------- 7. Dark mode ---------- */
+body.dark .portal-app .admin-tabs,body.dark #teacherTabs{border-color:var(--pp-line)}
+body.dark .portal-app .admin-tabs button{color:#e8d9c3}
+body.dark .sr-card,body.dark .sr-class,body.dark .sr-mini{background:#241b13;border-color:#3d2e20;color:#f1e8dc}
+body.dark .sr-card input,body.dark .sr-card select{background:#1a140e;color:#f1e8dc;border-color:#4a3a29}
+body.dark .sr-facts>div,body.dark .sr-stats>div{background:rgba(228,189,102,.08);border-color:#3d2e20}
+body.dark .sr-h{color:#f1e8dc}
+
+/* Theme-aware form controls inside portals (fixes white fields in dark mode) */
+.portal-app input:not([type=checkbox]):not([type=radio]):not([type=range]),.portal-app select,.portal-app textarea{background:var(--pp-surface,#fffdf9);color:var(--pp-text,#26190f);border:1.5px solid var(--pp-line,#e0d3bd)}
+.portal-app input::placeholder,.portal-app textarea::placeholder{color:var(--pp-muted,#8b7b6a);opacity:.8}
+.portal-app input[readonly]{background:var(--pp-surface-2,#faf4e8);color:var(--pp-muted,#74655a)}
+body.dark .portal-app input,body.dark .portal-app select,body.dark .portal-app textarea{color-scheme:dark}
+body.dark .portal-app option{background:#1a130e;color:#f3e9da}
+.portal-app .pt-theme{min-width:40px;padding-inline:11px}
+.portal-app .portal-topbar .pt-theme{color:#fff}
+/* surfaces/text follow the theme tokens */
+.portal-app .dash-panel,.portal-app .c,.portal-app .portal-side~.portal-main .stat-card{background:var(--pp-surface,#fffdf9);color:var(--pp-text,#26190f)}
+body.dark .portal-app .portal-main>.portal-view>.view-head{background:var(--pp-bg)!important}
+.portal-app .portal-main>.portal-view>.view-head{background:var(--pp-bg,#f4efe5)!important}
+.portal-app .admin-tabs button{color:var(--pp-text,#26190f)}
+.portal-app .admin-tabs button.active{color:#24160b}
+
+/* ---------- Admin Center (cloud admin) navigation ---------- */
+#ac header{min-height:56px}
+#ac header>h1,#ac header h1{color:#f0cd7a!important;font-size:1.05rem!important;letter-spacing:.02em;text-shadow:none}
+#ac nav>button{display:flex!important;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;white-space:normal!important;line-height:1.3!important;font-size:.92rem!important;font-weight:600!important;padding:11px 14px!important;min-height:44px;border-radius:12px!important;background:var(--pp-surface-2,#faf4e8)!important;color:var(--pp-text,#26190f)!important;border:1px solid var(--pp-line,#e6dac7)!important;box-shadow:none!important;transform:none!important;transition:background .2s,border-color .2s,box-shadow .2s}
+#ac nav>button:hover{border-color:var(--pp-gold,#b58528)!important;background:var(--pp-gold-soft,rgba(181,133,40,.13))!important}
+#ac nav>button.on{background:linear-gradient(135deg,#c9992f,#ecc97a)!important;color:#24160b!important;border-color:transparent!important;box-shadow:0 8px 16px -10px rgba(181,133,40,.9)!important}
+#ac nav>button.on *{color:#24160b!important}
+#ac .acb{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#c0392b;color:#fff;font-size:.72rem;font-weight:700;flex:0 0 auto}
+@media(min-width:1100px){#ac nav{overflow-y:auto!important;align-content:start;min-height:0}#ac nav>button{flex:0 0 auto}}
+@media(max-width:1099px){#ac nav>button{width:auto!important;flex:0 0 auto!important;white-space:nowrap!important;padding:9px 15px!important;border-radius:999px!important}}
+body.dark #ac nav>button{background:var(--pp-surface-2,#231a13)!important;color:var(--pp-text,#f3e9da)!important;border-color:var(--pp-line,#35271b)!important}
+body.dark #ac nav>button.on{background:linear-gradient(135deg,#c9992f,#ecc97a)!important;color:#24160b!important}
+#ac nav>button{box-sizing:border-box!important;max-width:100%;min-width:0!important}
+@media(min-width:1100px){#ac nav>button{white-space:normal!important}#ac{grid-template-columns:250px 1fr!important}}
+
+/* ---------- Portal top bar (brand bar) ---------- */
+.portal-app .portal-topbar{min-height:56px!important;background:linear-gradient(120deg,#140c06 0%,#2a1a0e 55%,#4a3017 100%)!important;border-bottom:0!important;box-shadow:0 10px 30px -14px rgba(0,0,0,.7)!important;position:relative!important;gap:14px!important}
+.portal-app .portal-topbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#e4bd66 18%,#b58528 50%,#e4bd66 82%,transparent);opacity:.85}
+.pt-brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 auto}
+.pt-logo{flex:0 0 auto;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(228,189,102,.12);border:1px solid rgba(228,189,102,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.pt-logo img{width:28px;height:28px;object-fit:contain}.pt-logo i{color:#e4bd66;font-size:1.1rem}
+.pt-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.pt-text small{font-size:.6rem;letter-spacing:.24em;color:#c9a65a;font-weight:700}
+.pt-text b{font-size:1.15rem;color:#fff;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt-role{flex:0 0 auto;padding:3px 11px;border-radius:999px;font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#24160b;background:linear-gradient(135deg,#c9992f,#ecc97a)}
+.pt-sub{flex:1 1 auto;min-width:0;padding-left:14px;margin-left:2px;border-left:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.66);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt-date{padding:6px 12px;border-radius:999px;font-size:.76rem;font-weight:600;color:#e9d9b8;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);white-space:nowrap}
+.portal-app .portal-topbar>div:last-child{flex:0 0 auto}
+.portal-app .portal-topbar .btn{min-height:38px;padding:0 14px}
+.portal-app .portal-topbar .btn-gold{box-shadow:0 8px 18px -10px rgba(228,189,102,.9)}
+.pt-hidden{display:none!important}
+@media(max-width:1100px){.pt-sub{display:none}}
+@media(max-width:860px){.pt-date{display:none}.pt-role{display:none}}
+@media(max-width:520px){.portal-app .portal-topbar{min-height:58px!important;padding:0 10px!important;gap:8px!important}.pt-logo{width:36px;height:36px}.pt-logo img{width:24px;height:24px}.pt-text small{font-size:.54rem}.pt-text b{font-size:.98rem}.portal-app .portal-topbar .btn{padding:0 10px;font-size:.8rem}}
+
+/* ---------- Student sidebar: name + ID card pinned, only the menu scrolls ---------- */
+@media(min-width:900px) and (hover:hover){
+ .portal-app .portal-side{display:flex!important;flex-direction:column;overflow:hidden!important;padding:0!important}
+ .portal-app .portal-user{flex:0 0 auto;margin:0!important;padding:16px 16px 14px!important;background:linear-gradient(180deg,rgba(228,189,102,.12),transparent);border-bottom:1px solid rgba(228,189,102,.22)!important}
+ .portal-app .portal-tabs{flex:1 1 auto;min-height:0;overflow-y:auto!important;padding:12px 12px 14px;scrollbar-width:thin;scrollbar-color:rgba(228,189,102,.45) transparent}
+ .portal-app .portal-tabs::-webkit-scrollbar{width:6px}.portal-app .portal-tabs::-webkit-scrollbar-thumb{background:rgba(228,189,102,.4);border-radius:6px}
+ .portal-app .ptab.active::before{left:-12px}
+}
+
+.portal-app .section-header.pt-hidden{display:none!important}
+.portal-app>.container{padding-top:12px!important}
+
+/* ---------- One top-bar size for Student, Teacher, Admin and Admin Center ---------- */
+:root{--ps-top:56px}
+.portal-app .portal-topbar,#ac header{height:56px!important;min-height:56px!important;max-height:56px;box-sizing:border-box}
+.pt-logo{width:36px!important;height:36px!important;border-radius:10px!important}.pt-logo img{width:24px!important;height:24px!important}
+.pt-text b{font-size:1.02rem!important}.pt-text small{font-size:.56rem!important}
+.portal-app .portal-topbar .btn,#ac header button.b{height:36px!important;min-height:36px!important;padding:0 14px!important;font-size:.84rem!important;margin:0!important;display:inline-flex;align-items:center}
+#ac header{background:linear-gradient(120deg,#140c06 0%,#2a1a0e 55%,#4a3017 100%)!important;border-bottom:0!important;position:relative;padding:0 clamp(12px,3vw,28px)!important;gap:12px!important}
+#ac header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#e4bd66 18%,#b58528 50%,#e4bd66 82%,transparent);opacity:.85}
+#ac header h1{display:flex!important;align-items:center;gap:12px;color:#fff!important;font-size:1.02rem!important;font-weight:700!important;flex:1}
+#ac header h1::before{content:"";flex:0 0 auto;width:36px;height:36px;border-radius:10px;background:rgba(228,189,102,.12) url(images/logo-gold.png) center/24px no-repeat;border:1px solid rgba(228,189,102,.35)}
+
+/* ---------- Timetable (student + teacher) ---------- */
+.tt-week{display:grid;gap:14px}
+.tt-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;position:sticky;top:58px;z-index:5;padding:6px 0;background:var(--pp-bg,#f4efe5)}
+.tt-chip{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 4px;border-radius:14px;border:1px solid var(--pp-line,#e6dac7);background:var(--pp-surface,#fffdf9);color:var(--pp-text,#26190f);cursor:pointer;font-family:inherit;transition:transform .18s,border-color .18s,box-shadow .18s}
+.tt-chip:hover{transform:translateY(-2px);border-color:var(--pp-gold,#b58528)}
+.tt-chip small{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pp-muted,#7a6b5c);font-weight:700}
+.tt-chip b{font-size:1.25rem;line-height:1.2}.tt-chip i{font-style:normal;font-size:.66rem;color:var(--pp-muted,#7a6b5c)}
+.tt-chip.has i{color:var(--pp-gold,#9a6d1c);font-weight:700}
+.tt-chip.today{background:linear-gradient(160deg,#2a1a0e,#4a3017);border-color:transparent;color:#fff}.tt-chip.today small{color:#e4bd66}.tt-chip.today i{color:#e9d9b8}
+.tt-days{display:grid;gap:10px}
+.tt-day{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;padding:12px;border:1px solid var(--pp-line,#e6dac7);border-radius:18px;background:var(--pp-surface,#fffdf9);scroll-margin-top:130px;transition:box-shadow .3s,border-color .3s}
+.tt-day.today{border-color:rgba(181,133,40,.55);box-shadow:0 12px 28px -20px rgba(181,133,40,.9)}
+.tt-day.flash{box-shadow:0 0 0 3px rgba(228,189,102,.6)}
+.tt-day.empty{background:transparent;border-style:dashed;padding:10px 12px}
+.tt-date{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:10px 6px;border-radius:14px;background:linear-gradient(160deg,rgba(181,133,40,.16),rgba(181,133,40,.05));text-align:center}
+.tt-day.today .tt-date{background:linear-gradient(160deg,#2a1a0e,#4a3017);color:#fff}
+.tt-date small{font-size:.68rem;text-transform:uppercase;letter-spacing:.09em;color:var(--pp-muted,#7a6b5c);font-weight:700}.tt-day.today .tt-date small{color:#e4bd66}
+.tt-date b{font-size:1.9rem;line-height:1.1}.tt-date span{font-size:.72rem;color:var(--pp-muted,#7a6b5c)}.tt-day.today .tt-date span{color:#e9d9b8}
+.tt-day.empty .tt-date{flex-direction:row;gap:8px;padding:6px 10px;background:none}.tt-day.empty .tt-date b{font-size:1.1rem}
+.tt-items{display:grid;gap:10px;align-content:center;min-width:0}
+.tt-none{margin:0;color:var(--pp-muted,#8b7b6a);font-size:.86rem;align-self:center}
+.tt-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;border:1px solid var(--pp-line,#e6dac7);border-left:4px solid var(--pp-gold,#b58528);background:linear-gradient(135deg,rgba(181,133,40,.1),rgba(181,133,40,.02))}
+.tt-time{display:flex;flex-direction:column;min-width:96px;line-height:1.25}
+.tt-time b{font-size:1.12rem;color:var(--pp-text,#26190f);font-variant-numeric:tabular-nums}.tt-time small{color:var(--pp-muted,#7a6b5c);font-size:.78rem}.tt-time em{font-style:normal;font-size:.7rem;color:var(--pp-gold,#9a6d1c);font-weight:700}
+.tt-info{display:flex;flex-direction:column;gap:4px;min-width:0}.tt-info strong{font-size:1rem;overflow-wrap:anywhere}
+.tt-info span{display:flex;align-items:center;gap:8px;color:var(--pp-muted,#6b5b4b);font-size:.84rem}
+.tt-info i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.7rem;font-weight:700;background:linear-gradient(135deg,#e4bd66,#b58528);color:#24160b;flex:0 0 auto}
+.tt-rel{padding:4px 10px;border-radius:999px;font-size:.72rem;font-weight:700;background:#fdf1d6;color:#8a5a00;white-space:nowrap}.tt-rel.live{background:#dff3e7;color:#17683b}
+.tt-join{padding:9px 16px;border-radius:10px;background:linear-gradient(135deg,#c9992f,#ecc97a);color:#24160b!important;font-weight:700;font-size:.84rem;text-decoration:none;white-space:nowrap}
+body.dark .tt-chip.today,body.dark .tt-day.today .tt-date{background:linear-gradient(160deg,#3a2512,#5a3d1c)}
+body.dark .tt-rel{background:rgba(240,198,106,.15);color:#f0c66a}
+@media(max-width:760px){
+ .tt-strip{gap:5px;overflow-x:auto;grid-template-columns:repeat(7,minmax(58px,1fr));scrollbar-width:none;top:0}.tt-strip::-webkit-scrollbar{display:none}
+ .tt-chip{padding:8px 2px}.tt-chip i{display:none}.tt-chip b{font-size:1.1rem}
+ .tt-day{grid-template-columns:1fr;gap:10px;scroll-margin-top:80px}
+ .tt-date{flex-direction:row;justify-content:flex-start;gap:10px;padding:8px 12px}.tt-date b{font-size:1.3rem}
+ .tt-card{grid-template-columns:minmax(0,1fr) auto;gap:8px 10px}.tt-time{grid-column:1;flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap}.tt-info{grid-column:1/-1}.tt-rel{grid-column:2;grid-row:1}.tt-join{grid-column:1/-1;text-align:center}
+}
+.portal-app .timetable-summary{margin:0 0 14px}
+
+/* ---------- Touch devices in "Desktop site" mode (wide layout on a phone) ---------- */
+@media (hover:none) and (pointer:coarse) and (min-width:760px) and (max-width:1300px){
+ .portal-app{font-size:17px}
+ .portal-app .portal-shell{display:flex!important;flex-direction:column!important;gap:10px!important;overflow:hidden}
+ .portal-app .portal-side{flex:0 0 auto;height:auto!important;overflow:visible!important;padding:8px!important;border-radius:16px!important;display:block!important}
+ .portal-app .portal-user{display:none!important}
+ .portal-app .portal-tabs{display:flex!important;flex-direction:row!important;overflow-x:auto!important;overflow-y:hidden!important;gap:8px!important;padding:0!important;scrollbar-width:none}
+ .portal-app .portal-tabs::-webkit-scrollbar{display:none}
+ .portal-app .ptab{flex:0 0 auto;width:auto!important;white-space:nowrap;padding:13px 20px!important;font-size:1rem}
+ .portal-app .ptab.active::before{display:none}
+ .portal-app .portal-main{flex:1 1 auto;height:auto}
+ .portal-app .admin-grid,.portal-app .dash-main-grid,.portal-app .dash-main-grid.even{grid-template-columns:minmax(0,1fr)!important}
+ .portal-app .admin-tabs button{padding:13px 20px!important;font-size:1rem}
+ .portal-app .portal-topbar .btn,#ac header button.b{height:42px!important;min-height:42px!important;font-size:.95rem!important}
+ .pt-date,.pt-sub{display:none}
+ .tt-strip{top:0}
+}
+.tt-day.empty{grid-template-columns:auto minmax(0,1fr)!important;align-items:center}
+.tt-day.empty .tt-date{flex-direction:row!important;gap:8px;min-width:0;white-space:nowrap}
+.tt-day.empty .tt-date small{font-size:.72rem}
+.tt-day.empty .tt-items{align-content:center}
+
+/* ---------- QA fixes ---------- */
+.portal-app .portal-shell>*,.portal-app .portal-main,.portal-app .portal-view,.portal-app .dash-panel{min-width:0}
+.portal-app .portal-side{min-width:0!important;max-width:100%!important;box-sizing:border-box}
+.portal-app .portal-tabs{max-width:100%}
+/* status pills never shrink or clip */
+.sr-pill{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;padding:5px 13px!important;line-height:1.2;min-width:max-content}
+.sr-mini>div:first-child{flex:1 1 auto;min-width:0}
+.sr-mini{flex-wrap:wrap}
+.sr-card header .sr-pill{margin-left:auto}
+.portal-app .pill{display:inline-flex;align-items:center;box-sizing:border-box;flex:0 0 auto}
+@media(max-width:620px){
+ .sr-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
+ .sr-stats>div{padding:10px 8px;text-align:center}.sr-stats b{font-size:1.3rem}.sr-stats small{font-size:.68rem;display:block;line-height:1.25}
+ .sr-facts{grid-template-columns:1fr!important;gap:8px}
+ .sr-facts>div{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:12px;row-gap:0}
+ .sr-facts small{grid-column:1;grid-row:1/3;align-self:center}.sr-facts b{grid-column:2;text-align:right}.sr-facts em{grid-column:2;text-align:right}
+ .sr-card header{flex-wrap:wrap}
+ .sr-mini{align-items:flex-start}
+}
+.sr-mini b em{font-style:normal;font-weight:500;font-size:.76rem;color:var(--pp-muted,#7a6b5c);margin-left:6px}
+/* grid siblings must line up; sticky headings blend with the page instead of a flat band */
+.portal-app .dash-panel+.dash-panel{margin-top:0}
+.portal-app .portal-view>.dash-panel+.dash-panel,.portal-app #tBody>.dash-panel+.dash-panel{margin-top:16px}
+.portal-app .portal-main>.portal-view>.view-head{background:rgba(244,239,229,.92)!important}
+body.dark .portal-app .portal-main>.portal-view>.view-head{background:rgba(15,10,7,.88)!important}
+
+/* Install bar (shown on shared links) */
+#installBar{position:fixed;left:12px;right:12px;bottom:14px;z-index:6000;display:flex;align-items:center;gap:12px;max-width:460px;margin:0 auto;padding:10px 12px;border-radius:16px;background:linear-gradient(120deg,#1c110a,#3a2412);color:#fff;border:1px solid rgba(228,189,102,.4);box-shadow:0 18px 40px -12px rgba(0,0,0,.6);animation:psIn .35s ease both}
+#installBar img{width:44px;height:44px;border-radius:11px;flex:0 0 auto}
+#installBar div{flex:1;min-width:0;line-height:1.25}#installBar b{display:block;font-size:.95rem}#installBar small{display:block;color:#e9d9b8;font-size:.76rem}
+#installBar button{border:0;cursor:pointer;font-family:inherit;font-weight:700}
+#installBar #ibGo{padding:9px 16px;border-radius:10px;background:linear-gradient(135deg,#c9992f,#ecc97a);color:#24160b}
+#installBar #ibX{background:none;color:#e9d9b8;font-size:1.5rem;line-height:1;padding:0 4px}
+
+/* Desktop-width hero text must wrap instead of overflowing (seen in Desktop View) */
+.hero p[data-i18n="heroDesc"]{white-space:normal;max-width:820px;margin-left:auto;margin-right:auto}

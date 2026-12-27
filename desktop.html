@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b1b12">
+<title>Buraq Institute</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="images/icon-192.png">
+<style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#2b1b12;touch-action:pan-x pan-y pinch-zoom}#w{position:fixed;left:0;top:0;right:0;bottom:0;overflow:hidden}#f{position:absolute;left:0;top:0;border:0;width:1100px;height:100%;transform-origin:0 0;background:#fff}</style>
+<script>
+/* View shell: runs the real site inside a frame of a fixed CSS width (1100 = desktop, phone width = mobile) and scales it to fit.
+   Needed because installed apps / "Desktop site" mode on Android ignore the viewport meta tag. */
+window.BV = (function () {
+  var v = 'mobile'; try { v = localStorage.getItem('buraq_view') === 'desktop' ? 'desktop' : 'mobile'; } catch (e) {}
+  var sw = Math.min(screen.width || 0, screen.height || 0) || 400;
+  var phone = sw < 700;
+  var cw = document.documentElement.clientWidth || innerWidth;
+  var width = v === 'desktop' ? 1100 : Math.max(320, Math.min(sw, 480));
+  var need = v === 'desktop' || (phone && cw > 700);
+  return { v: v, width: width, need: need };
+})();
+if (!BV.need) { try { location.replace('index.html' + location.search + location.hash); } catch (e) {} }
+</script>
+</head>
+<body>
+<div id="w"><iframe id="f" title="Buraq Institute" allow="web-share; clipboard-write; autoplay; fullscreen; microphone; camera"></iframe></div>
+<script>
+(function () {
+  var f = document.getElementById('f');
+  var q = location.search ? location.search + '&' : '?';
+  f.src = 'index.html' + q + 'embed=1' + location.hash;
+  var w = document.getElementById('w');
+  var last = '';
+  function fit() {
+    var r = w.getBoundingClientRect();
+    var vw = r.width || document.documentElement.clientWidth || innerWidth;
+    var vh = r.height || document.documentElement.clientHeight || innerHeight;
+    if (!vw || !vh) return;
+    var s = vw / BV.width;
+    var key = vw + 'x' + vh;
+    if (key === last) return; last = key;
+    f.style.width = BV.width + 'px'; f.style.transform = 'scale(' + s + ')';
+    f.style.height = Math.ceil(vh / s) + 'px';
+  }
+  fit();
+  addEventListener('resize', fit);
+  addEventListener('orientationchange', function () { last = ''; setTimeout(fit, 200); setTimeout(fit, 600); });
+  if (window.visualViewport) visualViewport.addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(w);
+  var n = 0, t = setInterval(function () { fit(); if (++n > 20) clearInterval(t); }, 250);
+  addEventListener('pageshow', function () { last = ''; fit(); });
+})();
+</script>
+</body>
+</html>

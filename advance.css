@@ -1,0 +1,56 @@
+/* Courses */
+#courses .course-card,#moreGrid .course-card{overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--card-border);border-radius:18px;transition:transform .35s,box-shadow .35s,border-color .35s}
+.course-card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:var(--shadow-soft)}
+.course-card .course-icon:has(img){width:100%!important;height:auto!important;aspect-ratio:16/10;border-radius:12px!important;overflow:hidden;padding:0!important;margin:0 0 14px!important}
+.course-card .course-img{width:100%!important;height:100%!important;object-fit:cover;border-radius:0!important;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.course-card:hover .course-img,.course-card:focus-within .course-img{transform:scale(1.1)}
+.course-card .btn{margin-top:auto}
+.bq-tchs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.bq-tch{display:flex;align-items:center;gap:6px;font-size:.82rem}
+.bq-tch img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+/* Ayah, Hadith, Prayer */
+.ayah-card,.hadith-card,.prayer-card{border:1px solid var(--card-border)!important;border-top:4px solid var(--gold)!important;border-radius:20px!important;box-shadow:var(--shadow-soft)}
+.ayah-ar,.hadith-ar{text-align:center;line-height:2.2!important}
+.bq-tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.bq-tools .bq-act{display:inline-flex;align-items:center;gap:8px;padding:9px 20px;border-radius:999px;border:1px solid #b98a1d;background:#d4af37;color:#2b1b12!important;font-weight:600;cursor:pointer;opacity:1;visibility:visible}
+.prayer-card{background:var(--field-bg)!important;color:var(--field-text)!important}
+.prayer-card :is(li,li *,p,span,.hijri){color:var(--field-text)!important}
+#prayerList li{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;margin:0;background:transparent!important;border:0!important;border-bottom:1px solid var(--border)!important;font-variant-numeric:tabular-nums}
+.bq-next{border:1px solid var(--border);border-radius:14px;padding:14px;text-align:center;margin:10px 0}
+.bq-next b{display:block;font-size:1.8rem;font-weight:600;font-variant-numeric:tabular-nums}
+.bq-next progress{width:100%;height:5px;accent-color:#d4af37}
+#prayerList li.bq-now{background:rgba(212,175,55,.16)!important;box-shadow:inset 4px 0 #d4af37;font-weight:700}
+#noor{padding:0!important}#noor iframe{display:block;width:100%;height:calc(100vh - 80px);height:calc(100dvh - 80px);min-height:520px;border:0}
+/* Portal layout */
+.portal-app *{min-width:0}
+.portal-app img,.portal-app audio,.portal-app input,.portal-app select,.portal-app textarea{max-width:100%}
+.portal-app table{display:block;max-width:100%;overflow-x:auto}
+.portal-app .admin-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px}
+.portal-app .admin-tabs button{flex:0 0 auto;white-space:nowrap}
+@media(max-width:640px){.portal-app .pt-date,.portal-app .pt-sub{display:none}}
+.bq-box{max-width:520px;margin:0 auto 20px;padding:20px;border:1px solid var(--card-border);border-radius:18px;text-align:center}
+.bq-box>img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
+.bq-box .bq-list{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+@media(prefers-reduced-motion:reduce){.course-card,.course-img{transition:none!important}}
+body[data-page="noor"] #pageNext{display:none!important}
+/* Buraq Noor fills exactly the space under the navbar, so the player is always on screen */
+body[data-page="noor"]{overflow:hidden!important}
+body[data-page="noor"] #noor{position:fixed!important;top:var(--nt,76px);left:0;right:0;bottom:0;z-index:900;margin:0!important;transform:none!important;animation:none!important;opacity:1!important;background:var(--field-bg)}
+body[data-page="noor"] #noor iframe{height:100%!important;min-height:0}
+body[data-page="noor"] #crumbs{display:none!important}
+body[data-page="noor"] #noor{background:#fbf8f3;z-index:950}
+/* Noor page: navbar stays, footer never shows behind it */
+body[data-page="noor"] footer{display:none!important}
+body[data-page="noor"] .navbar{position:fixed!important;top:0!important;left:0;right:0;transform:none!important;opacity:1!important;visibility:visible!important;z-index:960}
+/* Home prayer card */
+.prayer-card{background:linear-gradient(180deg,#5b3b26,#321f12)!important;border:0!important;border-radius:20px!important;padding:22px 18px!important;color:#f8efe2!important}
+.prayer-card :is(span,p,i,li,li *,.hijri,.ayah-tag){color:#f8efe2!important}.prayer-card .ayah-tag{background:#ffffff1a!important}
+.prayer-card input{background:#fbf8f3!important;color:#2b1b12!important;border-radius:10px!important;min-width:0}.prayer-card .btn{background:#fbf8f3!important;border-radius:10px!important}.prayer-card .btn i{color:#5b3b26!important}
+.prayer-card #prayerList{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0}
+.prayer-card #prayerList li{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 2px;border:0!important;border-radius:12px;background:#ffffff14!important;box-shadow:none!important}
+.prayer-card #prayerList li.next{background:#fbf8f3!important}.prayer-card #prayerList li.next :is(span,b){color:#2b1b12!important}
+.prayer-card #prayerList li.muted{grid-column:1/-1}
+.prayer-card .bq-next{border:0;background:#00000026}.prayer-card .bq-next progress{accent-color:#fbf8f3}
+.pay{margin-top:24px;text-align:center}.prayer-card .remind{margin-top:12px;background:#fbf8f3;color:#2b1b12!important}
+
+.nx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:12px;max-width:900px;margin:0 auto;padding:0 16px}.nx-grid button{display:grid;gap:10px;justify-items:center;padding:18px 8px;border:1px solid var(--border);border-radius:16px;background:var(--field-bg);color:var(--field-text);font:600 .9rem Inter,sans-serif;cursor:pointer}.nx-grid i{font-size:1.7rem}.nx-grid button:hover{border-color:#d4af37}
